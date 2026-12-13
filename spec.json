@@ -1,0 +1,45 @@
+{
+  "pid_hint": 2846,
+  "acs": [
+    {
+      "n": 1,
+      "text": "用 3 份样例 JUnit XML 生成的报告中，各组用例数与 XML 合计一致",
+      "cmd": "python tools/verify.py",
+      "prefixes": [
+        "[PASS] [AC1]",
+        "[FAIL] [AC1]",
+        "[SKIP] [AC1]"
+      ]
+    },
+    {
+      "n": 2,
+      "text": "未执行与已隔离的用例不计入通过率（单元测试断言）",
+      "cmd": "python -m pytest tests/test_model.py -v -k \"counted or pct_text or precedence or truncated or group_without\"",
+      "prefixes": [
+        "[PASS] [AC2]",
+        "[FAIL] [AC2]",
+        "[SKIP] [AC2]"
+      ]
+    },
+    {
+      "n": 3,
+      "text": "HTML 在断网状态下打开，样式与链接正常（附截图）",
+      "cmd": "python tools/shot.py",
+      "prefixes": [
+        "[PASS] [AC3]",
+        "[FAIL] [AC3]",
+        "[SKIP] [AC3]"
+      ]
+    },
+    {
+      "n": 4,
+      "text": "导出 CSV 含 case_id、闭环、状态、耗时、最近一次运行时间 5 列",
+      "cmd": "python tools/verify.py",
+      "prefixes": [
+        "[PASS] [AC4]",
+        "[FAIL] [AC4]",
+        "[SKIP] [AC4]"
+      ]
+    }
+  ]
+}

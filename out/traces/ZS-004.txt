@@ -1,0 +1,3 @@
+TimeoutError: 招商成交转化 30s 内未出现「已成交」角标
+  at tests/web/test_invest_convert.py:88
+  最后一次 DOM 快照见截图

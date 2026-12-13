@@ -1,0 +1,2 @@
+AssertionError: 分享卡片回流后 member_id 为空，期望透传原会员
+  at tests/mini/test_share_return.py:52

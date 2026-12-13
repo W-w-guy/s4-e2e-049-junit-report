@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="api" timestamp="2026-12-21T08:40:00+08:00">
+  <testsuite name="api" tests="11" failures="2" skipped="1" errors="0">
+    <testcase classname="member" name="MD-001" time="1.24"></testcase>
+    <testcase classname="member" name="MD-002" time="0.87"></testcase>
+    <testcase classname="member" name="MD-003" time="2.36"><properties><property name="trace" value="AssertionError: 批量导入后命中 128 条，期望 130 条
+  at tests/api/test_member_import.py:47
+  差异 case_id: MD-003-128 / MD-003-129 未落库"/><property name="screenshot" value="shots/MD-003.png"/></properties><failure message="AssertionError: 批量导入后命中 128 条，期望 130 条" type="AssertionError">AssertionError: 批量导入后命中 128 条，期望 130 条
+  at tests/api/test_member_import.py:47
+  差异 case_id: MD-003-128 / MD-003-129 未落库</failure></testcase>
+    <testcase classname="member" name="MD-004" time="1.05"></testcase>
+    <testcase classname="deal" name="DM-001" time="0.62"></testcase>
+    <testcase classname="deal" name="DM-002" time="3.18"></testcase>
+    <testcase classname="deal" name="DM-003" time="1.41"></testcase>
+    <testcase classname="deal" name="DM-004" time="4.02"><properties><property name="trace" value="AssertionError: 归档后状态仍为 negotiating，期望 archived
+  at tests/api/test_deal_archive.py:31"/></properties><failure message="AssertionError: 归档后状态仍为 negotiating，期望 archived" type="AssertionError">AssertionError: 归档后状态仍为 negotiating，期望 archived
+  at tests/api/test_deal_archive.py:31</failure></testcase>
+    <testcase classname="contract" name="CT-001" time="0.44"></testcase>
+    <testcase classname="contract" name="CT-002" time="0.31"></testcase>
+    <testcase classname="contract" name="CT-003" time="0.00"><skipped message="已知缺陷待修，暂不计通过"/></testcase>
+  </testsuite>
+</testsuites>

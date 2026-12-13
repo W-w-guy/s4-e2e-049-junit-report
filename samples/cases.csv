@@ -1,0 +1,26 @@
+case_id,name,closed_loop,quarantined,owner
+MD-001,会员建档后可查询,会员数据,0,qa_wang
+MD-002,会员资料修改留痕,会员数据,0,qa_wang
+MD-003,会员标签批量导入,会员数据,0,qa_li
+MD-004,会员状态变更联动,会员数据,0,qa_li
+MD-005,会员数据导出,会员数据,0,qa_li
+SP-001,SOP 文档发布,SOP,0,qa_zhao
+SP-002,SOP 版本回滚,SOP,0,qa_zhao
+SP-003,SOP 审批流,SOP,0,qa_zhao
+SP-004,SOP 全文检索,SOP,1,qa_zhao
+DM-001,需求发布,需求成交,0,qa_chen
+DM-002,商机匹配,需求成交,0,qa_chen
+DM-003,报价确认,需求成交,0,qa_chen
+DM-004,成交归档,需求成交,0,qa_chen
+MB-001,小程序登录回流,小程序回流,0,qa_sun
+MB-002,分享卡片回流,小程序回流,0,qa_sun
+MB-003,消息订阅回流,小程序回流,1,qa_sun
+ZS-001,招商线索登记,招商闭环,0,qa_zhou
+ZS-002,线索分配,招商闭环,0,qa_zhou
+ZS-003,跟进记录,招商闭环,0,qa_zhou
+ZS-004,招商成交转化,招商闭环,0,qa_zhou
+CT-001,接口契约校验,契约,0,qa_qian
+CT-002,响应结构快照,契约,0,qa_qian
+CT-003,错误码一致性,契约,0,qa_qian
+OT-001,首页加载耗时,其他,0,qa_wu
+OT-002,静态资源完整性,其他,0,qa_wu

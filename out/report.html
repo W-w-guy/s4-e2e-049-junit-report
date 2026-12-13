@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>联调测试报告汇总</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+     color:#1f2328;background:#f6f8fa}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:16px;margin:28px 0 8px;padding-bottom:6px;border-bottom:2px solid #d0d7de}
+.meta{color:#656d76;font-size:12px;margin-bottom:16px}
+.banner{padding:12px 16px;border-radius:6px;font-weight:600;margin:12px 0}
+.banner.ok{background:#dafbe1;color:#1a7f37;border:1px solid #4ac26b}
+.banner.bad{background:#ffebe9;color:#cf222e;border:1px solid #ff8182}
+.banner ul{margin:6px 0 0 20px;font-weight:400}
+.board{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.card{background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:10px 14px;min-width:150px}
+.card .n{font-size:12px;color:#656d76}
+.card .v{font-size:20px;font-weight:700}
+.card .v.ok{color:#1a7f37}.card .v.bad{color:#cf222e}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d0d7de;border-radius:6px}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid #eaeef2;vertical-align:top}
+th{background:#f6f8fa;font-size:12px;color:#656d76;font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+code{font:12px/1.4 ui-monospace,Consolas,monospace;background:#f6f8fa;padding:1px 4px;border-radius:3px}
+.st{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.st-pass{background:#dafbe1;color:#1a7f37}
+.st-fail{background:#ffebe9;color:#cf222e}
+.st-skip{background:#fff8c5;color:#9a6700}
+.st-notrun{background:#eaeef2;color:#656d76}
+.st-quar{background:#fbefff;color:#8250df}
+.hist{display:inline-flex;gap:2px}
+.hist i{width:12px;height:12px;border-radius:2px;display:inline-block}
+a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+.muted{color:#8c959f}
+.foot{margin-top:24px;color:#8c959f;font-size:12px}
+</style>
+</head><body>
+<h1>联调测试报告汇总</h1>
+<div class="meta">生成时刻 2026-12-21T09:00:00+08:00 ｜ 用例 25 条 ｜ 分组 7 个 ｜ 来源 3 份 JUnit XML</div>
+<div class="banner bad">四条闭环 + 招商闭环：未全部通过<ul><li>会员数据：1 条未通过</li><li>需求成交：1 条未通过</li><li>小程序回流：1 条未通过</li><li>招商闭环：1 条未通过</li></ul></div>
+<div class="board">
+<div class="card"><div class="n">会员数据</div><div class="v bad">75.0%</div><div class="n">5 条（执行 4）</div></div>
+<div class="card"><div class="n">SOP</div><div class="v ok">100.0%</div><div class="n">4 条（执行 3）</div></div>
+<div class="card"><div class="n">需求成交</div><div class="v bad">75.0%</div><div class="n">4 条（执行 4）</div></div>
+<div class="card"><div class="n">小程序回流</div><div class="v bad">50.0%</div><div class="n">3 条（执行 2）</div></div>
+<div class="card"><div class="n">招商闭环</div><div class="v bad">75.0%</div><div class="n">4 条（执行 4）</div></div>
+</div>
+<table><thead><tr><th>汇总</th><th>用例数</th><th>执行</th><th>通过</th><th>失败</th><th>跳过</th><th>未执行</th><th>已隔离</th><th>通过率</th></tr></thead><tbody>
+<tr><td><b>会员数据</b></td><td>5</td><td>4</td><td>3</td><td>1</td><td>0</td><td>1</td><td>0</td><td><b>75.0%</b></td></tr>
+<tr><td><b>SOP</b></td><td>4</td><td>3</td><td>3</td><td>0</td><td>0</td><td>0</td><td>1</td><td><b>100.0%</b></td></tr>
+<tr><td><b>需求成交</b></td><td>4</td><td>4</td><td>3</td><td>1</td><td>0</td><td>0</td><td>0</td><td><b>75.0%</b></td></tr>
+<tr><td><b>小程序回流</b></td><td>3</td><td>2</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td><b>50.0%</b></td></tr>
+<tr><td><b>招商闭环</b></td><td>4</td><td>4</td><td>3</td><td>1</td><td>0</td><td>0</td><td>0</td><td><b>75.0%</b></td></tr>
+<tr><td><b>契约</b></td><td>3</td><td>3</td><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td><b>66.7%</b></td></tr>
+<tr><td><b>其他</b></td><td>2</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>100.0%</b></td></tr>
+<tr><td><b>合计</b></td><td><b>25</b></td><td>22</td><td>17</td><td>4</td><td>1</td><td>1</td><td>2</td><td><b>77.3%</b></td></tr>
+</tbody></table>
+<h2>会员数据 ｜ 通过率 75.0%</h2>
+<table><thead><tr><th>case_id</th><th>名称</th><th>状态</th><th>耗时</th><th>最近 10 次</th><th>trace</th><th>截图</th></tr></thead><tbody>
+<tr><td><code>MD-001</code></td><td>会员建档后可查询</td><td><span class="st st-pass">通过</span></td><td>1.24s</td><td><span class="hist"><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i><i class="st-pass" title="R11 通过"></i><i class="st-pass" title="R12 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>MD-002</code></td><td>会员资料修改留痕</td><td><span class="st st-pass">通过</span></td><td>0.87s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>MD-003</code></td><td>会员标签批量导入</td><td><span class="st st-fail">失败</span></td><td>2.36s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-fail" title="R10 失败"></i></span></td><td><a href="traces/MD-003.txt">trace</a></td><td><a href="shots/MD-003.png">截图</a></td></tr>
+<tr><td><code>MD-004</code></td><td>会员状态变更联动</td><td><span class="st st-pass">通过</span></td><td>1.05s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>MD-005</code></td><td>会员数据导出</td><td><span class="st st-notrun">未执行</span></td><td>—</td><td><span class="hist"></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+</tbody></table>
+<h2>SOP ｜ 通过率 100.0%</h2>
+<table><thead><tr><th>case_id</th><th>名称</th><th>状态</th><th>耗时</th><th>最近 10 次</th><th>trace</th><th>截图</th></tr></thead><tbody>
+<tr><td><code>SP-001</code></td><td>SOP 文档发布</td><td><span class="st st-pass">通过</span></td><td>2.11s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>SP-002</code></td><td>SOP 版本回滚</td><td><span class="st st-pass">通过</span></td><td>1.78s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>SP-003</code></td><td>SOP 审批流</td><td><span class="st st-pass">通过</span></td><td>3.65s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>SP-004</code></td><td>SOP 全文检索</td><td><span class="st st-quar">已隔离</span></td><td>0.93s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+</tbody></table>
+<h2>需求成交 ｜ 通过率 75.0%</h2>
+<table><thead><tr><th>case_id</th><th>名称</th><th>状态</th><th>耗时</th><th>最近 10 次</th><th>trace</th><th>截图</th></tr></thead><tbody>
+<tr><td><code>DM-001</code></td><td>需求发布</td><td><span class="st st-pass">通过</span></td><td>0.62s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>DM-002</code></td><td>商机匹配</td><td><span class="st st-pass">通过</span></td><td>3.18s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>DM-003</code></td><td>报价确认</td><td><span class="st st-pass">通过</span></td><td>1.41s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>DM-004</code></td><td>成交归档</td><td><span class="st st-fail">失败</span></td><td>4.02s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-fail" title="R10 失败"></i></span></td><td><a href="traces/DM-004.txt">trace</a></td><td><span class="muted">—</span></td></tr>
+</tbody></table>
+<h2>小程序回流 ｜ 通过率 50.0%</h2>
+<table><thead><tr><th>case_id</th><th>名称</th><th>状态</th><th>耗时</th><th>最近 10 次</th><th>trace</th><th>截图</th></tr></thead><tbody>
+<tr><td><code>MB-001</code></td><td>小程序登录回流</td><td><span class="st st-pass">通过</span></td><td>1.96s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>MB-002</code></td><td>分享卡片回流</td><td><span class="st st-fail">失败</span></td><td>2.73s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-fail" title="R10 失败"></i></span></td><td><a href="traces/MB-002.txt">trace</a></td><td><a href="shots/MB-002.png">截图</a></td></tr>
+<tr><td><code>MB-003</code></td><td>消息订阅回流</td><td><span class="st st-quar">已隔离</span></td><td>—</td><td><span class="hist"></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+</tbody></table>
+<h2>招商闭环 ｜ 通过率 75.0%</h2>
+<table><thead><tr><th>case_id</th><th>名称</th><th>状态</th><th>耗时</th><th>最近 10 次</th><th>trace</th><th>截图</th></tr></thead><tbody>
+<tr><td><code>ZS-001</code></td><td>招商线索登记</td><td><span class="st st-pass">通过</span></td><td>1.12s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>ZS-002</code></td><td>线索分配</td><td><span class="st st-pass">通过</span></td><td>0.74s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>ZS-003</code></td><td>跟进记录</td><td><span class="st st-pass">通过</span></td><td>2.48s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>ZS-004</code></td><td>招商成交转化</td><td><span class="st st-fail">失败</span></td><td>5.19s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-fail" title="R10 失败"></i></span></td><td><a href="traces/ZS-004.txt">trace</a></td><td><a href="shots/ZS-004.png">截图</a></td></tr>
+</tbody></table>
+<h2>契约 ｜ 通过率 66.7%</h2>
+<table><thead><tr><th>case_id</th><th>名称</th><th>状态</th><th>耗时</th><th>最近 10 次</th><th>trace</th><th>截图</th></tr></thead><tbody>
+<tr><td><code>CT-001</code></td><td>接口契约校验</td><td><span class="st st-pass">通过</span></td><td>0.44s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>CT-002</code></td><td>响应结构快照</td><td><span class="st st-pass">通过</span></td><td>0.31s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><code>CT-003</code></td><td>错误码一致性</td><td><span class="st st-skip">跳过</span></td><td>0.00s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-skip" title="R10 跳过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+</tbody></table>
+<h2>其他 ｜ 通过率 100.0%</h2>
+<table><thead><tr><th>case_id</th><th>名称</th><th>状态</th><th>耗时</th><th>最近 10 次</th><th>trace</th><th>截图</th></tr></thead><tbody>
+<tr><td><code>OT-001</code></td><td>首页加载耗时</td><td><span class="st st-pass">通过</span></td><td>0.58s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><a href="shots/OT-001.png">截图</a></td></tr>
+<tr><td><code>OT-002</code></td><td>静态资源完整性</td><td><span class="st st-pass">通过</span></td><td>0.22s</td><td><span class="hist"><i class="st-pass" title="R01 通过"></i><i class="st-pass" title="R02 通过"></i><i class="st-pass" title="R03 通过"></i><i class="st-fail" title="R04 失败"></i><i class="st-pass" title="R05 通过"></i><i class="st-pass" title="R06 通过"></i><i class="st-pass" title="R07 通过"></i><i class="st-fail" title="R08 失败"></i><i class="st-pass" title="R09 通过"></i><i class="st-pass" title="R10 通过"></i></span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+</tbody></table>
+<div class="foot">本报告为单文件产物：样式全部内联，无任何外部脚本或样式引用，断网可直接打开。</div>
+</body></html>

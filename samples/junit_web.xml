@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="web" timestamp="2026-12-21T08:42:00+08:00">
+  <testsuite name="web" tests="8" failures="1" skipped="0" errors="0">
+    <testcase classname="sop" name="SP-001" time="2.11"></testcase>
+    <testcase classname="sop" name="SP-002" time="1.78"></testcase>
+    <testcase classname="sop" name="SP-003" time="3.65"></testcase>
+    <testcase classname="sop" name="SP-004" time="0.93"></testcase>
+    <testcase classname="invest" name="ZS-001" time="1.12"></testcase>
+    <testcase classname="invest" name="ZS-002" time="0.74"></testcase>
+    <testcase classname="invest" name="ZS-003" time="2.48"></testcase>
+    <testcase classname="invest" name="ZS-004" time="5.19"><properties><property name="trace" value="TimeoutError: 招商成交转化 30s 内未出现「已成交」角标
+  at tests/web/test_invest_convert.py:88
+  最后一次 DOM 快照见截图"/><property name="screenshot" value="shots/ZS-004.png"/></properties><failure message="TimeoutError: 招商成交转化 30s 内未出现「已成交」角标" type="AssertionError">TimeoutError: 招商成交转化 30s 内未出现「已成交」角标
+  at tests/web/test_invest_convert.py:88
+  最后一次 DOM 快照见截图</failure></testcase>
+  </testsuite>
+</testsuites>

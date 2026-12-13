@@ -1,0 +1,71 @@
+{
+  "total": 25,
+  "xml_distinct": 23,
+  "groups": [
+    {
+      "name": "会员数据",
+      "total": 5,
+      "xml_total": 4,
+      "denom": 4,
+      "passed": 3,
+      "rate": "75.0%",
+      "all_pass": false
+    },
+    {
+      "name": "SOP",
+      "total": 4,
+      "xml_total": 4,
+      "denom": 3,
+      "passed": 3,
+      "rate": "100.0%",
+      "all_pass": true
+    },
+    {
+      "name": "需求成交",
+      "total": 4,
+      "xml_total": 4,
+      "denom": 4,
+      "passed": 3,
+      "rate": "75.0%",
+      "all_pass": false
+    },
+    {
+      "name": "小程序回流",
+      "total": 3,
+      "xml_total": 2,
+      "denom": 2,
+      "passed": 1,
+      "rate": "50.0%",
+      "all_pass": false
+    },
+    {
+      "name": "招商闭环",
+      "total": 4,
+      "xml_total": 4,
+      "denom": 4,
+      "passed": 3,
+      "rate": "75.0%",
+      "all_pass": false
+    },
+    {
+      "name": "契约",
+      "total": 3,
+      "xml_total": 3,
+      "denom": 3,
+      "passed": 2,
+      "rate": "66.7%",
+      "all_pass": false
+    },
+    {
+      "name": "其他",
+      "total": 2,
+      "xml_total": 2,
+      "denom": 2,
+      "passed": 2,
+      "rate": "100.0%",
+      "all_pass": true
+    }
+  ],
+  "all_loops_pass": false,
+  "warnings": []
+}

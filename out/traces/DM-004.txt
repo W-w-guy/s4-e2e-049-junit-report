@@ -1,0 +1,2 @@
+AssertionError: 归档后状态仍为 negotiating，期望 archived
+  at tests/api/test_deal_archive.py:31

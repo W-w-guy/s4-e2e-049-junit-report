@@ -1,0 +1,3 @@
+AssertionError: 批量导入后命中 128 条，期望 130 条
+  at tests/api/test_member_import.py:47
+  差异 case_id: MD-003-128 / MD-003-129 未落库

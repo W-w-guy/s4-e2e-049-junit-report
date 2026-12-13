@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="mini" timestamp="2026-12-21T08:45:00+08:00">
+  <testsuite name="mini" tests="4" failures="1" skipped="0" errors="0">
+    <testcase classname="mini" name="MB-001" time="1.96"></testcase>
+    <testcase classname="mini" name="MB-002" time="2.73"><properties><property name="trace" value="AssertionError: 分享卡片回流后 member_id 为空，期望透传原会员
+  at tests/mini/test_share_return.py:52"/><property name="screenshot" value="shots/MB-002.png"/></properties><failure message="AssertionError: 分享卡片回流后 member_id 为空，期望透传原会员" type="AssertionError">AssertionError: 分享卡片回流后 member_id 为空，期望透传原会员
+  at tests/mini/test_share_return.py:52</failure></testcase>
+    <testcase classname="other" name="OT-001" time="0.58"><properties><property name="screenshot" value="shots/OT-001.png"/></properties></testcase>
+    <testcase classname="other" name="OT-002" time="0.22"></testcase>
+  </testsuite>
+</testsuites>
