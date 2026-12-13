@@ -250,8 +250,12 @@ def ac4(rep):
     sts = {r[2] for r in rows[1:]}
     check(sts == {"通过", "失败", "跳过", "未执行", "已隔离"}, "AC4", "状态取值集合",
           "实测=%s" % sorted(sts))
-    check(open(os.path.join(OUT, "report.csv"), "rb").read().count(b"\r") == 0,
-          "AC4", "CSV 为纯 LF（无 CR，Linux 侧校验和才不会失配）", "CR 字节数=0")
+    # ★ detail 必须给实测值：写成固定的「CR 字节数=0」时，注入成 CRLF 后
+    #   日志里仍显示 0，读的人无法从日志判断到底是几处 CR（板上「detail 必须是
+    #   逐对象实测值」那条）。改成先算再打印。
+    _cr = open(os.path.join(OUT, "report.csv"), "rb").read().count(b"\r")
+    check(_cr == 0,
+          "AC4", "CSV 为纯 LF（无 CR，Linux 侧校验和才不会失配）", "CR 字节数=%d" % _cr)
 
 
 def scope(rep):

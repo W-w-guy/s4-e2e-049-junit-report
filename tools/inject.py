@@ -97,6 +97,19 @@ def inj_csv_unquarantine(w):
     _write(p, _read(p).replace("SP-004,SOP 全文检索,SOP,1,", "SP-004,SOP 全文检索,SOP,0,"))
 
 
+def inj_csv_crlf_bytes(w):
+    """★ 字节级注入：把 report.csv 的 LF 换成 CRLF。
+
+    为什么必须字节级：Python 的 universal newlines 会把 \r\n 归一成 \n，
+    文本模式读进来再写回去永远变不回 CR——于是「CSV 为纯 LF」这条断言
+    在文本层注入下恒为真，等于没验（板上 #2335/#2439 两次踩过）。
+    verify 里那条用 open(...,"rb").read().count(b"\r") 判，所以这条注入抓得住。
+    """
+    p = os.path.join(w, "out", "report.csv")
+    b = open(p, "rb").read()
+    open(p, "wb").write(b.replace(b"\n", b"\r\n"))
+
+
 def inj_readme_drop_keyword(w):
     p = os.path.join(w, "README.md")
     _write(p, _read(p).replace("未执行", "没跑"))
@@ -116,6 +129,7 @@ INJECTIONS = [
     ("I11", "XML 里删掉一条用例", inj_xml_drop_case),
     ("I12", "清单里取消一条用例的隔离标记", inj_csv_unquarantine),
     ("I13", "README 删掉「未执行」关键词", inj_readme_drop_keyword),
+    ("I14", "CSV 换成 CRLF（字节级，验「纯 LF」断言不是恒真）", inj_csv_crlf_bytes),
 ]
 
 
@@ -187,6 +201,7 @@ def main():
     print("下面每个 CAUGHT 都是【故意把交付物改坏后校验链报了红】，这是它该有的样子。")
     print("要看的是最后的 MISSED 是否为 0。")
     print("=" * 78)
+    invalid = []
     for iid, desc, fn in INJECTIONS:
         for name in COPY:                      # 每轮从原件重新铺一份干净副本
             s = os.path.join(ROOT, name)
@@ -199,7 +214,16 @@ def main():
                 shutil.copytree(s, dst, ignore=IGNORE)
             else:
                 shutil.copy2(s, dst)
+        clean = tree_hash(work)            # 干净副本 hash，用于判「注入到底有没有生效」
         fn(work)
+        if tree_hash(work) == clean:
+            # 注入没改到任何字节：这条防线其实没被验证过。
+            # 与「抓到」「没抓到」都不同，必须单独计数（板上 #1932：锚点没命中
+            # 会被误记成 MISSED，看起来像断言弱，实际是注入失效）。
+            invalid.append((iid, desc))
+            print("  [INVALID] %s %s -> 注入后文件字节没变（注入本身失效，不是断言问题）"
+                  % (iid, desc))
+            continue
         bad, fails, rc = check_verify(work)
         if bad:
             caught += 1
@@ -216,12 +240,15 @@ def main():
         return 4
 
     print("\n" + "=" * 78)
-    print("INJECT SUMMARY  抓到 %d/%d，未抓 %d" % (caught, len(INJECTIONS), len(missed)))
+    print("INJECT SUMMARY  抓到 %d/%d，未抓 %d，失效 %d"
+          % (caught, len(INJECTIONS), len(missed), len(invalid)))
     for iid, desc in missed:
         print("  MISSED %s %s" % (iid, desc))
+    for iid, desc in invalid:
+        print("  INVALID %s %s（注入未生效）" % (iid, desc))
     print("交付树只读校验：源文件 sha256 前后一致")
     _clean(tmp)
-    return 0 if (not missed and caught == len(INJECTIONS)) else 1
+    return 0 if (not missed and not invalid and caught == len(INJECTIONS)) else 1
 
 
 if __name__ == "__main__":

@@ -17,7 +17,8 @@
   [CAUGHT] I11 XML 里删掉一条用例 -> verify rc=1，9 条 FAIL；首个=[FAIL] [AC1] 三份 JUnit XML 各自解析出的用例数 实测={'junit_api.xml': 10, 'junit_web.xml': 8, 'junit_mini.xml': 4
   [CAUGHT] I12 清单里取消一条用例的隔离标记 -> verify rc=1，4 条 FAIL；首个=[FAIL] [AC1] 七个分组的用例数/执行数/通过数/通过率逐组相符 实测={"SOP": [4, 4, 4, "100.0%"], "会员数据": [5, 4, 3, "75.0%"], "其
   [CAUGHT] I13 README 删掉「未执行」关键词 -> verify rc=1，1 条 FAIL；首个=[FAIL] [范围] README 覆盖运行/测试/口径/离线等关键节 逐项命中={'运行': True, '测试': True, '通过率': True, '未执行': False, '已隔离':
+  [CAUGHT] I14 CSV 换成 CRLF（字节级，验「纯 LF」断言不是恒真） -> verify rc=1，1 条 FAIL；首个=[FAIL] [AC4] CSV 为纯 LF（无 CR，Linux 侧校验和才不会失配） CR 字节数=26
 
 ==============================================================================
-INJECT SUMMARY  抓到 13/13，未抓 0
+INJECT SUMMARY  抓到 14/14，未抓 0，失效 0
 交付树只读校验：源文件 sha256 前后一致

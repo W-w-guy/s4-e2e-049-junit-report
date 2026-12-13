@@ -89,7 +89,7 @@
 | M15 | `e2e/tools/render.py` | `    return "—" if x is None else "%.2fs" % x` → `    return "0.00s" if x is None else "%.2fs"` |
 | M16 | `e2e/tools/junit.py` | `REJECT_DTD = True` → `REJECT_DTD = False` |
 
-## 三、注入（13 处，改交付物，不重新生成）
+## 三、注入（14 处，改交付物，不重新生成）
 
 | 编号 | 注入 |
 |---|---|
@@ -106,6 +106,7 @@
 | I11 | XML 里删掉一条用例 |
 | I12 | 清单里取消一条用例的隔离标记 |
 | I13 | README 删掉「未执行」关键词 |
+| I14 | CSV 换成 CRLF（字节级，验「纯 LF」断言不是恒真） |
 
 ## 四、怎么读这些读数
 
