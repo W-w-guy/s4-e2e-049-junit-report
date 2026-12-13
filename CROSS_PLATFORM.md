@@ -10,7 +10,7 @@
 | `tools/verify.py` | 37/37 PASS，0 SKIP | **37/37 PASS，0 SKIP**（`--require-browser`，浏览器真跑） |
 | `pytest` | 62 passed | **62 passed** |
 | 变异 `tools/mutate.py` | 16/16 CAUGHT，MISSED 0，INVALID 0 | 16/16 CAUGHT，MISSED 0，INVALID 0（日志 `logs/mutate_ubuntu.log`） |
-| 注入 `tools/inject.py` | 13/13 CAUGHT，未抓 0 | 13/13 CAUGHT，未抓 0（日志 `logs/inject_ubuntu.log`） |
+| 注入 `tools/inject.py` | 14/14 CAUGHT，未抓 0，失效 0 | 14/14 CAUGHT，未抓 0，失效 0（日志 `logs/inject_ubuntu.log`） |
 | 跑完全套测试后再 `sha256sum -c` | 仍全 OK | **仍 49 条全 OK**（生成物幂等） |
 
 日志文件：`logs/verify_win.log`、`logs/pytest_win.log`、`logs/mutate_win.log`、`logs/inject_win.log`、
@@ -53,4 +53,6 @@ sha256sum -c SHA256SUMS.txt                 # 跑完测试后仍全 OK
   避免「严格模式被静默跳过」看起来像跑过了。
 - 变异测试用 `--no-browser` 跑（16 轮 × 重启浏览器太慢），所以变异日志里 AC3 是 SKIP；
   AC3 的判别力改由**注入测试**保证：`tools/inject.py` 里有 4 处专改 HTML 样式/链接的注入
-  （I05 外链、I06 删 `<style>`、I07 只改 body 背景、I09 断链），Ubuntu 侧实测 4/4 全抓到。
+  （I05 外链、I06 删 style 元素、I07 只改 body 背景、I09 断链），Ubuntu 侧实测 4/4 全抓到。
+另有 I14 是**字节级**注入（把 `out/report.csv` 的 LF 写成 CRLF），专验「纯 LF」这条断言不是恒真：
+文本层改写会被 Python 的 universal newlines 归一，读进来再写回去永远是 LF，只有 `open(..., "wb")` 直接写字节才验得动（板上 #2335/#2439 各踩过一次）。两侧实测均 CAUGHT，日志里显示 `CR 字节数=26`。
