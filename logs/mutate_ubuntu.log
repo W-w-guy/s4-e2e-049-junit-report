@@ -1,0 +1,28 @@
+原件基线：全绿（pytest rc=0；verify rc=0；FAIL=0）
+
+==============================================================================
+下面的 FAILED / AssertionError 都是【故意改坏后测试变红】，是它该有的样子。
+要看的是最后的 MISSED / INVALID 是否为 0。
+==============================================================================
+  [CAUGHT ] M01 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=5；首个=[FAIL] [AC1] 七个分组的用例数/执行数/通过数/通过率逐组相符 实测={"SOP": [4, 3, 3, "100.0%"], "会员数据": [5, 5, 3, "60.0%"], "其他": [2, 2,）
+  [CAUGHT ] M02 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=7；首个=[FAIL] [AC1] 七个分组的用例数/执行数/通过数/通过率逐组相符 实测={"SOP": [4, 4, 3, "75.0%"], "会员数据": [5, 4, 3, "75.0%"], "其他": [2, 2, ）
+  [CAUGHT ] M03 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=6；首个=[FAIL] [AC1] 七个分组的用例数/执行数/通过数/通过率逐组相符 实测={"SOP": [4, 4, 4, "100.0%"], "会员数据": [5, 4, 3, "75.0%"], "其他": [2, 2,）
+  [CAUGHT ] M04 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=5；首个=[FAIL] [AC1] 七个分组的用例数/执行数/通过数/通过率逐组相符 实测={"SOP": [4, 3, 3, "100.0%"], "会员数据": [5, 4, 3, "75.0%"], "其他": [2, 2,）
+  [CAUGHT ] M05 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=3；首个=[FAIL] [AC2] 取整用 half-up：1/16=6.3%（不是 6.2%）、2/3=66.7% 实测 1/16=6.2% 2/3=66.7%）
+  [CAUGHT ] M06 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=3；首个=[FAIL] [AC2] 边界：整组都是已隔离时通过率显示「—」，不算全部通过 分母=0 显示=0.0% all_pass=False）
+  [CAUGHT ] M07 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=2；首个=[FAIL] [AC2] tests/test_model.py 口径单测通过 29 passed (rc=1) ｜ 用例含 test_counted_set_* / test_status_precedence / t）
+  [CAUGHT ] M08 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=3；首个=[FAIL] [AC2] 边界：整组都是已隔离时通过率显示「—」，不算全部通过 分母=0 显示=— all_pass=True）
+  [CAUGHT ] M09 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=6；首个=[FAIL] [AC4] CSV 每行列数都等于 5 行数=26 列数分布=[5, 6]）
+  [CAUGHT ] M10 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=1；首个=[FAIL] [范围] pytest 全套通过 56 passed (rc=1)）
+  [CAUGHT ] M11 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=2；首个=[FAIL] [AC4] 状态取值集合 实测=['已隔离', '未执行', '跳过', '通过']）
+  [CAUGHT ] M12 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=1；首个=[FAIL] [范围] pytest 全套通过 58 passed (rc=1)）
+  [CAUGHT ] M13 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=1；首个=[FAIL] [范围] pytest 全套通过 58 passed (rc=1)）
+  [CAUGHT ] M14 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=8；首个=[FAIL] [AC1] 七个分组的用例数/执行数/通过数/通过率逐组相符 实测={"SOP": [4, 3, 3, "1%"], "会员数据": [5, 4, 3, "1%"], "其他": [2, 2, 2, "1%）
+  [CAUGHT ] M15 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=2；首个=[FAIL] [AC4] 逐行字面量：未执行的 MD-005 无耗时、无最近运行时间 实测=['MD-005', '会员数据', '未执行', '0.00s', '']）
+  [CAUGHT ] M16 -> 测试正确地变红了（pytest rc=1；verify rc=1；FAIL=1；首个=[FAIL] [范围] pytest 全套通过 58 passed (rc=1)）
+
+==============================================================================
+上面的 CAUGHT 都是「故意改坏、测试及时发现」；这里才是结果：
+MUTATION SUMMARY  CAUGHT 16 / MISSED 0 / INVALID 0
+交付树只读校验：源文件 sha256 前后一致
+ALLDONE
